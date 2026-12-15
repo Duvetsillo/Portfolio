@@ -106,3 +106,27 @@
   .karen-exhibit *, .karen-exhibit *::before, .karen-exhibit *::after { animation: none !important; transition: none !important; }
   .karen-action:active, .karen-gallery-link:active, .pet-states button:active { transform: none; }
 }
+
+/* Server case study: uses the existing Karen exhibit palette and spacing. */
+.karen-case { margin: 0 36px; padding: 34px 0; border-top: 1px solid var(--karen-line); scroll-margin-top: 6rem; }
+.karen-case-header { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: end; gap: 20px 36px; }
+#karen .karen-case h3 { color: var(--karen-text); font-size: clamp(25px, 4vw, 43px); line-height: 1.12; letter-spacing: -.035em; margin: .5rem 0 0; max-width: 18ch; }
+.karen-case p { color: var(--karen-muted); font-size: 14px; line-height: 1.65; margin: 0; }
+.karen-case-flow { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--karen-line); }
+.karen-case-flow li { padding: 16px 18px 16px 0; }
+.karen-case-flow li + li { border-left: 1px solid var(--karen-line); padding-left: 18px; }
+.karen-case-flow strong, .karen-case-result strong { display: block; color: var(--karen-text); margin-bottom: 4px; }
+.karen-case-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 18px; }
+.karen-case-result p { max-width: 52ch; }
+.karen-case-result a { flex: 0 1 auto; }
+@media (max-width: 700px) {
+  .karen-case { margin-inline: 20px; padding-block: 25px; }
+  .karen-case-header, .karen-case-flow { grid-template-columns: 1fr; }
+  .karen-case-flow li, .karen-case-flow li + li { border-left: 0; padding: 12px 0; }
+  .karen-case-flow li + li { border-top: 1px solid var(--karen-line); }
+}
+
+.pet-transcript { max-width: 55ch; margin: 8px auto 0; color: var(--karen-muted); font-size: 12px; line-height: 1.55; }
+.pet-transcript summary { cursor: pointer; text-align: center; }
+.pet-transcript p { margin: 8px 0 0; }
+.pet-states [data-pet-state="SPEAKING"] { border-color: var(--karen-line); color: var(--karen-text); }

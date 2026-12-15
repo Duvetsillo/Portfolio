@@ -1,6 +1,6 @@
 import { createPetTextures } from './assets/karen/textures.js';
 
-// This is an isolated visual preview. It never requests media, AI or network access.
+// Standalone visual preview. The only speech is a bundled recording.
 const stage = document.querySelector('[data-pet-stage]');
 const canvas = stage?.querySelector('canvas');
 const ctx = canvas?.getContext('2d', { alpha: true });
@@ -15,6 +15,14 @@ function mountPet() {
   const output = stage.querySelector('[data-pet-status]');
   const hint = stage.querySelector('[data-pet-hint]');
   const buttons = [...stage.querySelectorAll('[data-pet-state]')];
+  const audio = stage.parentElement.querySelector('[data-karen-intro]');
+  const speak = buttons.find(button => button.dataset.petState === 'SPEAKING');
+  let introEnergy = null, introError = false;
+  if (audio) fetch(new URL('./assets/karen/audio/karen-intro-es-energy.json', import.meta.url))
+    .then(result => result.ok ? result.json() : null)
+    .then(data => { if (data?.fps === 25 && Array.isArray(data.values)) introEnergy = data.values; })
+    .catch(() => {});
+  const playing = () => Boolean(audio && !audio.paused && !audio.ended);
   const words = {
     es: { IDLE: 'A tu lado', LISTENING: 'Toda oídos', THINKING: 'Conectando ideas', SPEAKING: 'Una voz propia', SLEEPING: 'Recargando sueños', HAPPY: '¡Hola, qué gusto verte!', pause: 'Pausar animación', resume: 'Reanudar animación', still: 'Movimiento reducido activo', point: 'Mueve el cursor. Ella te sigue.', touch: 'Toca a Karen para saludar.' },
     en: { IDLE: 'By your side', LISTENING: 'All ears', THINKING: 'Connecting ideas', SPEAKING: 'A voice of her own', SLEEPING: 'Recharging dreams', HAPPY: 'Hello, lovely to see you!', pause: 'Pause animation', resume: 'Resume animation', still: 'Reduced motion enabled', point: 'Move your cursor. She follows.', touch: 'Tap Karen to say hello.' }
@@ -40,6 +48,16 @@ function mountPet() {
     pause.title = pause.getAttribute('aria-label');
     stage.dataset.paused = String(userPaused || reduced.matches);
     hint.textContent = reduced.matches ? text.still : fine.matches ? text.point : text.touch;
+    stage.dataset.introPlaying = String(playing());
+    if (speak && audio) {
+      speak.textContent = document.documentElement.lang === 'es'
+        ? playing() ? 'Detener audio' : 'Escuchar a Karen'
+        : playing() ? 'Stop audio' : 'Hear Karen';
+      speak.setAttribute('aria-pressed', String(playing()));
+    }
+    if (introError) hint.textContent = document.documentElement.lang === 'es'
+      ? 'No se pudo reproducir. Puedes leer la presentación.'
+      : 'Audio unavailable. You can read the introduction.';
   }
 
   function select(next) {
@@ -63,8 +81,10 @@ function mountPet() {
   function draw(dt, settle = false) {
     const animated = moving();
     const sleeping = state === 'SLEEPING';
-    // Speaking energy is procedural for this silent demo, never presented as live audio.
-    const energy = state === 'SPEAKING' ? (animated ? Math.pow(Math.max(0, Math.sin(time * 9) * Math.sin(time * 3.7)), 0.6) : 0.4) : 0;
+    // Align the precomputed speech envelope to the recording's clock, not the frame rate.
+    const energy = state === 'SPEAKING' && animated && playing()
+      ? (introEnergy?.[Math.floor(audio.currentTime * 25)] ?? 0) / 100
+      : 0;
     if (animated && time > nextBlink) {
       blinkEnd = time + 0.14;
       nextBlink = time + 2.8 + Math.random() * 4;
@@ -169,11 +189,41 @@ function mountPet() {
     draw(0, true);
   }
 
-  buttons.forEach(button => button.addEventListener('click', () => {
+  function stopIntro() {
+    if (!audio) return;
+    audio.pause();
+    if (audio.readyState) audio.currentTime = 0;
+    introError = false;
+  }
+
+  if (audio) {
+    audio.addEventListener('playing', () => select('SPEAKING'));
+    for (const name of ['pause', 'ended']) {
+      audio.addEventListener(name, () => {
+        if (state === 'SPEAKING') select('IDLE');
+        else labels();
+      });
+    }
+    audio.addEventListener('error', () => { introError = true; labels(); });
+  }
+
+  buttons.forEach(button => button.addEventListener('click', async () => {
     happyUntil = 0;
+    if (button === speak && audio) {
+      if (playing()) { stopIntro(); select('IDLE'); return; }
+      introError = false;
+      if (audio.readyState) audio.currentTime = 0;
+      try { await audio.play(); }
+      catch (error) {
+        if (error.name !== 'AbortError') { introError = true; select('IDLE'); }
+      }
+      return;
+    }
+    stopIntro();
     select(button.dataset.petState);
   }));
   greeting.addEventListener('click', () => {
+    stopIntro();
     if (state !== 'HAPPY') previousState = state;
     happyUntil = time + 2.6;
     select('HAPPY');

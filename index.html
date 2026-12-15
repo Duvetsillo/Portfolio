@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="portfolio-polish.css?v=20261016-pet142">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="karen.css?v=20261016-living-pet">
+    <link rel="stylesheet" href="karen.css?v=20261215-server-case">
 </head>
 <body class="smooth-scroll">
     <a class="skip-link" href="#main-content">Saltar al contenido</a>
@@ -354,9 +354,9 @@
                     <article class="catalog-card reveal">
                         <div class="catalog-topline"><span class="catalog-index">10</span><span class="catalog-type" data-es="ASISTENTE · OPERACIONES" data-en="ASSISTANT · OPERATIONS">ASISTENTE · OPERACIONES</span></div>
                         <h3>KAREN</h3><span class="project-activity"><span aria-hidden="true"></span><span data-es="Proyecto activo" data-en="Active project">Proyecto activo</span></span>
-                        <p data-es="Proyecto de asistente técnico personal centrado en continuidad, memoria persistente, voz y supervisión de infraestructura." data-en="A personal technical-assistant project centered on continuity, persistent memory, voice and infrastructure monitoring.">Proyecto de asistente técnico personal centrado en continuidad, memoria persistente, voz y supervisión de infraestructura.</p>
+                        <p data-es="Asistente personal autoalojado en Proxmox con inferencia local, avisos por WhatsApp y notas de Obsidian con acceso controlado." data-en="A self-hosted personal assistant on Proxmox with local inference, WhatsApp alerts and controlled access to Obsidian notes.">Asistente personal autoalojado en Proxmox con inferencia local, avisos por WhatsApp y notas de Obsidian con acceso controlado.</p>
                         <div class="catalog-tags"><span>Local AI</span><span>Memory</span><span>Monitoring</span></div>
-                    <div class="friday-mini-system" aria-label="Áreas de trabajo de KAREN"><div class="friday-mini-orb" aria-hidden="true"><span></span><i class="fas fa-brain"></i></div><div class="friday-mini-capabilities"><span><i class="fas fa-database" aria-hidden="true"></i><span data-es="Memoria persistente" data-en="Persistent memory">Memoria persistente</span></span><span><i class="fas fa-microphone" aria-hidden="true"></i><span data-es="Interacción por voz" data-en="Voice interaction">Interacción por voz</span></span><span><i class="fas fa-wave-square" aria-hidden="true"></i><span data-es="Supervisión de sistemas" data-en="Systems oversight">Supervisión de sistemas</span></span></div><a href="#karen" class="friday-mini-link"><span data-es="Explorar el asistente" data-en="Explore the assistant">Explorar el asistente</span> ↗</a></div></article>
+                    <div class="friday-mini-system" aria-label="Áreas de trabajo de KAREN"><div class="friday-mini-orb" aria-hidden="true"><span></span><i class="fas fa-brain"></i></div><div class="friday-mini-capabilities"><span><i class="fas fa-database" aria-hidden="true"></i><span data-es="Memoria persistente" data-en="Persistent memory">Memoria persistente</span></span><span><i class="fas fa-microphone" aria-hidden="true"></i><span data-es="Interacción por voz" data-en="Voice interaction">Interacción por voz</span></span><span><i class="fas fa-wave-square" aria-hidden="true"></i><span data-es="Supervisión de sistemas" data-en="Systems oversight">Supervisión de sistemas</span></span></div><a href="#karen-servidor" class="friday-mini-link"><span data-es="Ver estudio de caso" data-en="See case study">Ver estudio de caso</span> ↗</a></div></article>
                 </div>
             </div>
         </section>
@@ -426,15 +426,21 @@
         </button>
         <div class="pet-caption"><strong data-pet-status role="status" aria-live="polite">A tu lado</strong><small data-pet-hint>Mueve el cursor. Ella te sigue.</small></div>
         <div class="pet-states" role="group" aria-label="Expresiones de demostración" data-es-label="Expresiones de demostración" data-en-label="Demonstration expressions">
-          <button type="button" data-pet-state="IDLE" aria-pressed="true" data-es="Reposo" data-en="Idle">Reposo</button><button type="button" data-pet-state="LISTENING" aria-pressed="false" data-es="Escucha" data-en="Listen">Escucha</button><button type="button" data-pet-state="THINKING" aria-pressed="false" data-es="Piensa" data-en="Think">Piensa</button><button type="button" data-pet-state="SPEAKING" aria-pressed="false" data-es="Habla" data-en="Speak">Habla</button><button type="button" data-pet-state="SLEEPING" aria-pressed="false" data-es="Duerme" data-en="Sleep">Duerme</button>
+          <button type="button" data-pet-state="IDLE" aria-pressed="true" data-es="Reposo" data-en="Idle">Reposo</button><button type="button" data-pet-state="LISTENING" aria-pressed="false" data-es="Escucha" data-en="Listen">Escucha</button><button type="button" data-pet-state="THINKING" aria-pressed="false" data-es="Piensa" data-en="Think">Piensa</button><button type="button" data-pet-state="SPEAKING" aria-pressed="false" aria-describedby="pet-demo-note" data-es="Escuchar a Karen" data-en="Hear Karen">Escuchar a Karen</button><button type="button" data-pet-state="SLEEPING" aria-pressed="false" data-es="Duerme" data-en="Sleep">Duerme</button>
         </div>
       </div>
-      <p class="pet-demo-note" id="pet-demo-note" data-es="Demostración visual sin audio ni conexión al asistente." data-en="Visual demo without audio or an assistant connection.">Demostración visual sin audio ni conexión al asistente.</p>
+      <audio data-karen-intro preload="auto" src="assets/karen/audio/karen-intro-es.mp3"></audio>
+      <p class="pet-demo-note" id="pet-demo-note" data-es="Presentación grabada, en español. La demo no usa tu micrófono ni se conecta al asistente." data-en="Recorded introduction in Spanish. This demo does not use your microphone or connect to the assistant.">Presentación grabada, en español. La demo no usa tu micrófono ni se conecta al asistente.</p>
+      <details class="pet-transcript">
+        <summary data-es="Leer la presentación" data-en="Read the introduction">Leer la presentación</summary>
+        <p data-es="Hola, soy Karen. Trabajo en un servidor local. Consulto la agenda, encuentro notas y aviso por WhatsApp cuando hay algo importante. Y así me veo en el escritorio." data-en="Hi, I'm Karen. I run on a local server. I check the calendar, find notes and send a WhatsApp alert when something important comes up. This is what I look like on the desktop.">Hola, soy Karen. Trabajo en un servidor local. Consulto la agenda, encuentro notas y aviso por WhatsApp cuando hay algo importante. Y así me veo en el escritorio.</p>
+      </details>
+      <noscript><a href="assets/karen/audio/karen-intro-es.mp3">Escuchar la presentación / Listen to the introduction</a></noscript>
       <noscript><p class="pet-demo-note">Activa JavaScript para ver las expresiones. / Enable JavaScript to see the expressions.</p></noscript>
     </div>
     <div class="karen-intro-copy">
 
-      <p  data-es="Mi asistente para código, conocimiento y homelab. Una criatura holográfica que lleva la voz y las acciones de OpenClaw al escritorio." data-en="My assistant for code, knowledge and the homelab. A holographic creature that brings OpenClaw’s voice and actions to the desktop.">Mi asistente para código, conocimiento y homelab. Una criatura holográfica que lleva la voz y las acciones de OpenClaw al escritorio.</p>
+      <p  data-es="Mi asistente personal, autoalojado en Proxmox. El Desktop Pet es su interfaz expresiva en Windows; el servidor se encarga de las rutinas, los avisos y la inferencia local." data-en="My assistant for code, knowledge and the homelab. A holographic creature that brings OpenClaw’s voice and actions to the desktop.">Mi asistente personal, autoalojado en Proxmox. El Desktop Pet es su interfaz expresiva en Windows; el servidor se encarga de las rutinas, los avisos y la inferencia local.</p>
       <div class="karen-actions">
         <a class="karen-action karen-action-primary" href="https://github.com/Duvetsillo/karen-desktop-pet/releases/tag/v1.4.2" target="_blank" rel="noopener noreferrer"><span  data-es="Descargar para Windows" data-en="Download for Windows">Descargar para Windows</span><span aria-hidden="true">↗</span></a>
         <a class="karen-action" href="https://github.com/Duvetsillo/karen-desktop-pet" target="_blank" rel="noopener noreferrer"><span  data-es="Explorar el código" data-en="Explore the code">Explorar el código</span><span aria-hidden="true">↗</span></a>
@@ -442,6 +448,24 @@
       <div class="karen-install-note"><strong  data-es="Tu OpenClaw. Tus recursos." data-en="Your OpenClaw. Your resources.">Tu OpenClaw. Tus recursos.</strong><br><span  data-es="Windows 11 · Node / Docker para autoalojar texto y animación." data-en="Windows 11 · Node / Docker for self-hosted text and animation.">Windows 11 · Node / Docker para autoalojar texto y animación.</span></div>
     </div>
   </article>
+  <section class="karen-case" id="karen-servidor" aria-labelledby="karen-case-title">
+    <div class="karen-case-header">
+      <div>
+        <p class="karen-chapter" data-es="ESTUDIO DE CASO · INFRAESTRUCTURA" data-en="CASE STUDY · INFRASTRUCTURE">ESTUDIO DE CASO · INFRAESTRUCTURA</p>
+        <h3 id="karen-case-title" data-es="De un prototipo de voz a un servicio diario." data-en="From a voice prototype to a daily service.">De un prototipo de voz a un servicio diario.</h3>
+      </div>
+      <p data-es="El objetivo era que Karen siguiera trabajando en mi homelab sin depender de mi PC principal ni de un modelo de pago. Separé el canal, la inferencia y el acceso a los datos para poder probarlos y corregirlos por partes." data-en="The goal was to keep Karen running in my homelab without relying on my main PC or a paid model. I separated the messaging channel, inference and data access so each part could be tested and fixed independently.">El objetivo era que Karen siguiera trabajando en mi homelab sin depender de mi PC principal ni de un modelo de pago. Separé el canal, la inferencia y el acceso a los datos para poder probarlos y corregirlos por partes.</p>
+    </div>
+    <ol class="karen-case-flow" aria-label="Arquitectura de Karen" data-es-label="Arquitectura de Karen" data-en-label="Karen architecture">
+      <li><strong data-es="01 · Entrada" data-en="01 · Input">01 · Entrada</strong><p data-es="WhatsApp para conversar y recibir alertas de correo sin repetir avisos ya entregados." data-en="WhatsApp for conversations and email alerts that do not repeat notices already delivered.">WhatsApp para conversar y recibir alertas de correo sin repetir avisos ya entregados.</p></li>
+      <li><strong data-es="02 · Inferencia" data-en="02 · Inference">02 · Inferencia</strong><p data-es="Ollama en Proxmox. La CPU del servidor es la base; la RTX del escritorio es un acelerador opcional." data-en="Ollama on Proxmox. The server CPU is the baseline; the desktop RTX is an optional accelerator.">Ollama en Proxmox. La CPU del servidor es la base; la RTX del escritorio es un acelerador opcional.</p></li>
+      <li><strong data-es="03 · Datos" data-en="03 · Data">03 · Datos</strong><p data-es="Karen consulta notas con fuente. Crear una nota en Obsidian requiere aprobación." data-en="Karen retrieves notes with source references. Creating an Obsidian note requires approval.">Karen consulta notas con fuente. Crear una nota en Obsidian requiere aprobación.</p></li>
+    </ol>
+    <div class="karen-case-result">
+      <p><strong data-es="5,8 s en CPU · 0,8 s en RTX" data-en="5.8 s on CPU · 0.8 s on RTX">5,8 s en CPU · 0,8 s en RTX</strong><span data-es="Misma consulta corta y Qwen 3.5 4B ya cargado, medidos directamente en Ollama. No mide WhatsApp." data-en="Same short prompt and warm Qwen 3.5 4B model, measured directly in Ollama. This does not measure WhatsApp.">Misma consulta corta y Qwen 3.5 4B ya cargado, medidos directamente en Ollama. No mide WhatsApp.</span></p>
+      <a class="karen-action" href="https://github.com/Duvetsillo/Karen-assitant" target="_blank" rel="noopener noreferrer"><span data-es="Ver código y decisiones" data-en="See code and design decisions">Ver código y decisiones</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
   <div class="karen-features">
     <article class="karen-feature">
       <span class="karen-chapter">01 / PRESENCE</span>
@@ -484,6 +508,6 @@
     <script src="portfolio-visual.js"></script>
 <script src="ecosystem.js"></script>
     <script src="script.js"></script>
-    <script type="module" src="karen-pet.js?v=20261016-living-pet"></script>
+    <script type="module" src="karen-pet.js?v=20261215-intro"></script>
 </body>
 </html>
