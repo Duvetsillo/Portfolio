@@ -9,7 +9,7 @@ updatePortfolioUptime();
 setInterval(updatePortfolioUptime, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) updatePortfolioUptime(); });
 const scene = document.querySelector('.architecture-scene');
-if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (scene && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let sceneFrame;
   scene.addEventListener('pointermove', event => {
     const bounds = scene.getBoundingClientRect();

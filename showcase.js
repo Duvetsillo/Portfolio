@@ -1,7 +1,23 @@
 const projectGalleries = {
+  mindspace: { title: 'Mindspace', images: [
+    { path: 'assets/mindspace/casa.webp', fixture: true, es: 'La casa completa: doce salas y sus habitantes', en: 'The whole house: twelve rooms and their residents' },
+    { path: 'assets/mindspace/panel.webp', fixture: true, es: 'El panel: mapa, habitantes y conversación. Copia local, sin conexión', en: 'The panel: map, residents and conversation. Local copy, disconnected' },
+    { path: 'assets/mindspace/biblioteca.webp', fixture: true, es: 'La Biblioteca, con Oracle y los estantes vacíos de la copia local', en: 'The Library, with Oracle and the empty shelves of the local copy' },
+    { path: 'assets/mindspace/su-vida.webp', fixture: true, es: 'Su vida: qué hacen, diario, equipo y proyectos', en: 'Their life: activity, diary, team and projects' },
+    { path: 'assets/mindspace/oficina.webp', fixture: true, es: 'Mi oficina, vista de cerca', en: 'My office, up close' }
+  ] },
   ilumi: { title: 'Ilumi', images: [
     { file: 'ilumi-catalog', es: 'Catálogo público de gorras y filtros de productos', en: 'Public hat catalog and product filters' },
-    { file: 'ilumi-product', es: 'Ficha pública con fotos e información de una gorra', en: 'Public product page with hat photos and details' }
+    { file: 'ilumi-product', es: 'Ficha pública con fotos e información de una gorra', en: 'Public product page with hat photos and details' },
+    { path: 'assets/ilumi/inicio.webp', es: 'Portada pública, modo claro', en: 'Public homepage, light mode' },
+    { path: 'assets/ilumi/estilos.webp', es: 'Gorras por estilo: ajustables, snapbacks, flex, cerradas y trucker', en: 'Hats by style: adjustable, snapbacks, flex, fitted and trucker' },
+    { path: 'assets/ilumi/marcas.webp', es: 'Marcas disponibles en la tienda', en: 'Brands available in the store' },
+    { path: 'assets/ilumi/noche.webp', es: 'Portada pública, modo noche', en: 'Public homepage, night mode' },
+    { path: 'assets/ilumi/mlb.webp', es: 'Gorras de la liga MLB, con filtros por equipo', en: 'MLB hats, with team filters' },
+    { path: 'assets/ilumi/mayoreo.webp', es: 'Ilumi Wholesale, el programa de mayoreo', en: 'Ilumi Wholesale, the membership program' },
+    { path: 'assets/ilumi/nochecat.webp', es: 'Catálogo completo, modo noche', en: 'Full catalog, night mode' },
+    { path: 'assets/ilumi/talla.webp', es: 'Guía de tallas para gorras cerradas', en: 'Size guide for fitted hats' },
+    { path: 'assets/ilumi/movil.webp', es: 'Portada en una pantalla de 390 px', en: 'Homepage on a 390 px screen' }
   ] },
   karen: { title: 'Karen Desktop Pet', images: [
     { file: 'karen-pet-speaking-141', fixture: false, es: 'Versión 1.4.1 instalada: reproducción real de una respuesta, con boca y gestos sincronizados', en: 'Installed version 1.4.1: actual reply playback with synchronized mouth and gestures' },
@@ -55,7 +71,7 @@ function renderGallery() {
   const status = document.getElementById('gallery-status');
   image.parentElement.setAttribute('aria-busy', 'true');
   if (status) status.textContent = spanish ? 'Cargando captura…' : 'Loading screenshot…';
-  image.src = `assets/projects/${shot.file}.png`;
+  image.src = shot.path || `assets/projects/${shot.file}.png`;
   image.alt = caption;
   document.getElementById('gallery-caption').textContent = `${galleryIndex + 1} / ${gallery.images.length} — ${caption}`;
   galleryDialog.querySelector('.gallery-prev').disabled = galleryIndex === 0;

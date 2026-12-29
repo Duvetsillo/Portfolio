@@ -28,7 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let savedLanguage = '';
     try { savedLanguage = localStorage.getItem('portfolio-language') || ''; } catch {}
-    const initialLanguage = (['es', 'en'].includes(savedLanguage) ? savedLanguage : '') || (navigator.language.toLowerCase().startsWith('en') ? 'en' : 'es');
+    const askedLanguage = new URLSearchParams(location.search).get('lang');
+    const initialLanguage = (['es', 'en'].includes(askedLanguage) ? askedLanguage : '') || (['es', 'en'].includes(savedLanguage) ? savedLanguage : '') || (navigator.language.toLowerCase().startsWith('en') ? 'en' : 'es');
     setLanguage(initialLanguage);
 
     const fridayTypeText = document.querySelector('.friday-type-text');
