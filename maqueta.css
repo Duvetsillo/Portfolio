@@ -384,6 +384,8 @@ html { background:#08070d; color-scheme:dark; }
 @media (min-width:701px) { .skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; } }
 @media (min-width:701px) { .skills article:first-child { grid-column:1/-1; } }
 /* Trabajo en Ilumi */
-.duties { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,3vw,48px); margin-top:clamp(36px,4vw,56px); padding-top:clamp(28px,3vw,40px); border-top:1px solid var(--line); }
+.duties { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,3vw,48px); margin-top:clamp(36px,4vw,56px); padding-top:clamp(28px,3vw,40px); border-top:1px solid var(--line); }
 .duties i { font-size:20px; color:var(--accent); } .duties h3 { margin:16px 0 6px; } .duties p { font-size:16px; }
 @media (max-width:800px) { .duties { grid-template-columns:minmax(0,1fr); } }
+.duties .skill-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+.duties .skill-tags span { padding:5px 9px; border:1px solid var(--line); border-radius:7px; color:var(--muted,#b4b0c0); font-size:13px; line-height:1.4; }
